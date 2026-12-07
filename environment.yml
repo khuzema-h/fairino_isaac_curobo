@@ -1,0 +1,7 @@
+name: cu_fairino
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pyyaml
