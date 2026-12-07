@@ -1,0 +1,122 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "fairino5_v6_robot"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "fairino5_v6_robot" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </fairino5_v6_robot/Physics/root_joint>,
+        </fairino5_v6_robot/Physics/j1>,
+        </fairino5_v6_robot/Physics/j2>,
+        </fairino5_v6_robot/Physics/j3>,
+        </fairino5_v6_robot/Physics/j4>,
+        </fairino5_v6_robot/Physics/j5>,
+        </fairino5_v6_robot/Physics/j6>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </fairino5_v6_robot/Geometry/base_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link/wrist2_link>,
+        </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link/wrist2_link/wrist3_link>,
+    ]
+    token isaac:robotType = "Default"
+
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "shoulder_link" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "upperarm_link" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "forearm_link" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "wrist1_link" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "wrist2_link" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "wrist3_link" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "root_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j3" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j4" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j5" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "j6" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,268 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "fairino5_v6_robot"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "fairino5_v6_robot"
+{
+    over "Geometry"
+    {
+        over "base_link" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+        )
+        {
+            double[] newton:inertia = [0.0030836, 0.0030825, 0.0045209, 0.000015354, -0.000019315, -0.000017918]
+            bool newton:selfCollisionEnabled = 0
+            point3f physics:centerOfMass = (-0.00031896, -0.00029673, 0.042463)
+            float3 physics:diagonalInertia = (0.003067686, 0.0030979263, 0.0045213876)
+            float physics:mass = 1.6185
+            quatf physics:principalAxes = (0.003782696, 0.3907774, 0.92043865, 0.008447974)
+
+            over "shoulder_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            )
+            {
+                double[] newton:inertia = [0.00938391, 0.0077422, 0.00932449, -0.00005883, -0.00003305, 0.00022287]
+                point3f physics:centerOfMass = (-0.00019, -0.01828, 0.00226)
+                float3 physics:diagonalInertia = (0.0077096806, 0.009326957, 0.009413962)
+                float physics:mass = 4.64
+                quatf physics:principalAxes = (0.37551194, 0.6124094, 0.6370177, 0.27956027)
+
+                over "upperarm_link" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.02060496, 0.43899432, 0.435456, 0.00028019, 0.00000262, -0.00000268]
+                    point3f physics:centerOfMass = (0.21247, 0, 0.1212)
+                    float3 physics:diagonalInertia = (0.020604772, 0.435456, 0.4389945)
+                    float physics:mass = 10.08
+                    quatf physics:principalAxes = (0.7073743, 0.7068391, -0.00023444518, -0.00023909319)
+
+                    over "forearm_link" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.00357541, 0.07148285, 0.07111915, 0.0000957, 0.00022485, 0.00000343]
+                        point3f physics:centerOfMass = (0.12262, 0.00017, 0.01259)
+                        float3 physics:diagonalInertia = (0.0035745266, 0.07111986, 0.07148302)
+                        float physics:mass = 2.71
+                        quatf physics:principalAxes = (0.70344746, 0.710745, 0.0006700795, -0.0016785808)
+
+                        over "wrist1_link" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00162595, 0.0015802, 0.00125526, -0.00000285, -0.00000347, 0.00006131]
+                            point3f physics:centerOfMass = (0.00005, -0.00233, 0.01468)
+                            float3 physics:diagonalInertia = (0.0012440548, 0.001591047, 0.0016263082)
+                            float physics:mass = 1.56
+                            quatf physics:principalAxes = (0.70918417, 0.029289572, -0.69761395, -0.097646095)
+
+                            over "wrist2_link" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.00162595, 0.0015802, 0.00125526, -0.00000285, 0.00000347, -0.00006131]
+                                point3f physics:centerOfMass = (-0.00005, 0.00233, 0.01468)
+                                float3 physics:diagonalInertia = (0.0012440548, 0.001591047, 0.0016263082)
+                                float physics:mass = 1.56
+                                quatf physics:principalAxes = (-0.69761395, 0.097646095, 0.70918417, -0.029289572)
+
+                                over "wrist3_link" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.00023009, 0.00023049, 0.0003593, 1.3e-7, 9.8e-7, 8.5e-7]
+                                    point3f physics:centerOfMass = (0.00093, 0.00081, -0.02005)
+                                    float3 physics:diagonalInertia = (0.00023004762, 0.00023051933, 0.00035931307)
+                                    float physics:mass = 0.36
+                                    quatf physics:principalAxes = (0.9905049, -0.0037928773, 0.0033053234, -0.13738506)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "j1" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 150
+            float newton:velocityLimit = 180.4817
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -174.9985
+            float physics:upperLimit = 174.9985
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 150
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -3.0543
+            custom float urdf:safety_controller:soft_upper_limit = 3.0543
+        }
+
+        def PhysicsRevoluteJoint "j2" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 150
+            float newton:velocityLimit = 180.4817
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link/shoulder_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link>
+            point3f physics:localPos0 = (0, 0, 0.152)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710546, 0.7071081, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -264.99872
+            float physics:upperLimit = 84.99829
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 150
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -4.6251
+            custom float urdf:safety_controller:soft_upper_limit = 1.4835
+        }
+
+        def PhysicsRevoluteJoint "j3" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 150
+            float newton:velocityLimit = 180.4817
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link>
+            point3f physics:localPos0 = (-0.425, -2.7755576e-17, 1.0587912e-22)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -161.9981
+            float physics:upperLimit = 161.9981
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 150
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -2.8274
+            custom float urdf:safety_controller:soft_upper_limit = 2.8274
+        }
+
+        def PhysicsRevoluteJoint "j4" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 28
+            float newton:velocityLimit = 183.3465
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link>
+            point3f physics:localPos0 = (-0.39501, -2.7755576e-17, 1.0587912e-22)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -264.99872
+            float physics:upperLimit = 84.99829
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 28
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -4.6251
+            custom float urdf:safety_controller:soft_upper_limit = 1.4835
+        }
+
+        def PhysicsRevoluteJoint "j5" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 28
+            float newton:velocityLimit = 183.3465
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link/wrist2_link>
+            point3f physics:localPos0 = (-1.110223e-16, -2.7755576e-17, 0.1021)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710546, 0.7071081, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -174.9985
+            float physics:upperLimit = 174.9985
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 28
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -3.0543
+            custom float urdf:safety_controller:soft_upper_limit = 3.0543
+        }
+
+        def PhysicsRevoluteJoint "j6" (
+            prepend apiSchemas = ["NewtonJointAPI", "PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 28
+            float newton:velocityLimit = 183.3465
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link/wrist2_link>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link/shoulder_link/upperarm_link/forearm_link/wrist1_link/wrist2_link/wrist3_link>
+            point3f physics:localPos0 = (-2.220446e-16, 2.7755576e-17, 0.102)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710546, -0.7071081, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -174.9985
+            float physics:upperLimit = 174.9985
+            custom float urdf:calibration:falling = 0
+            custom float urdf:calibration:rising = 0
+            custom float urdf:limit:effort = 28
+            custom float urdf:safety_controller:k_position = 15
+            custom float urdf:safety_controller:k_velocity = 10
+            custom float urdf:safety_controller:soft_lower_limit = -3.0543
+            custom float urdf:safety_controller:soft_upper_limit = 3.0543
+        }
+
+        def PhysicsFixedJoint "root_joint"
+        {
+            custom rel physics:body0
+            append rel physics:body0 = </fairino5_v6_robot>
+            custom rel physics:body1
+            append rel physics:body1 = </fairino5_v6_robot/Geometry/base_link>
+            point3f physics:localPos0 = (0, 0, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+}
+
