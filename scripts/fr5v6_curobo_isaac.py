@@ -58,6 +58,7 @@ DEFAULT_YML = PKG_ROOT / "config" / "fairino5_v6.yml"
 ROBOT_PRIM_PATH = "/World/fr5v6"
 TARGET_PRIM_PATH = "/World/target"
 PHYSICS_DT = 1.0 / 60.0
+EE_ABOVE_CUBE_OFFSET = 0.15
 JOINT_NAMES = ["j1", "j2", "j3", "j4", "j5", "j6"]
 # URDF import left drives with zero gains → arm collapses under gravity.
 DEFAULT_STIFFNESS = np.array([4000, 4000, 4000, 2000, 2000, 2000], dtype=np.float32)
@@ -131,7 +132,9 @@ def _plan_to_target(planner: MotionPlanner, q_np: np.ndarray, target_pos, target
         torch.tensor(q_np, device="cuda", dtype=torch.float32).view(1, -1),
         joint_names=list(planner.joint_names),
     )
-    pos = torch.tensor(target_pos, device="cuda", dtype=torch.float32).view(1, 1, 1, 1, 3)
+    goal_position = np.asarray(target_pos, dtype=np.float32).copy()
+    goal_position[2] += EE_ABOVE_CUBE_OFFSET
+    pos = torch.tensor(goal_position, device="cuda", dtype=torch.float32).view(1, 1, 1, 1, 3)
     quat = torch.tensor(target_quat_wxyz, device="cuda", dtype=torch.float32).view(1, 1, 1, 1, 4)
     goal = GoalToolPose(tool_frames=list(planner.tool_frames), position=pos, quaternion=quat)
     result = planner.plan_pose(goal, q)
@@ -194,10 +197,10 @@ def main() -> None:
     target_xyz = np.array([0.45, 0.25, 0.45], dtype=np.float32)
     target = Cube(
         paths=TARGET_PRIM_PATH,
-        sizes=0.08,
+        sizes=0.05,
         positions=target_xyz,
         orientations=np.array([down_np], dtype=np.float32),
-        colors=(1.0, 0.15, 0.0),
+        colors=(1.0, 0.0, 0.0),
     )
 
     SimulationManager.setup_simulation(dt=PHYSICS_DT)
