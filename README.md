@@ -3,9 +3,9 @@
 This repository contains an Isaac Sim demo for the Fairino FR5_v6 arm. The
 demo uses cuRobo to plan motion toward a movable target cube.
 
-<video src="https://raw.githubusercontent.com/khuzema-h/fairino_isaac_curobo/main/assets/fairino5_v6/demo/fairino_fr5_curobo.webm" controls autoplay muted loop playsinline width="100%">
-  Your browser does not support embedded videos. [Download the demo video](assets/fairino5_v6/demo/fairino_fr5_curobo.webm).
-</video>
+![Fairino FR5_v6 cuRobo demo](assets/fairino5_v6/demo/fairino_fr5_curobo.gif)
+
+[Play or download the full-resolution WebM](assets/fairino5_v6/demo/fairino_fr5_curobo.webm).
 
 ## Repository contents
 
